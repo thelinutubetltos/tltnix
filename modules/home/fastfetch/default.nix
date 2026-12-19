@@ -2,7 +2,25 @@
 # desktop squeezes the terminal to half width: kitty and other terminals
 # re-wrap text already on screen when a window narrows, which scrambles
 # long lines.
-{...}: {
+# Shells start it through `tltnix-fastfetch`, which picks how to draw the logo
+# for the terminal it runs in: kitty's image protocol where it's fully
+# supported, sixel in Konsole, and coloured text (chafa) anywhere else. (Forcing
+# kitty's protocol in Konsole left "Gi=0;ENOTSUPPORTED:" in the prompt.)
+{pkgs, ...}: {
+  home.packages = [
+    (pkgs.writeShellScriptBin "tltnix-fastfetch" ''
+      if [ -n "''${KITTY_WINDOW_ID:-}" ] || [ "''${TERM:-}" = xterm-kitty ] ||
+         [ "''${TERM:-}" = xterm-ghostty ] || [ "''${TERM_PROGRAM:-}" = ghostty ] ||
+         [ "''${TERM_PROGRAM:-}" = WezTerm ]; then
+        exec fastfetch "$@"
+      elif [ -n "''${KONSOLE_VERSION:-}" ]; then
+        exec fastfetch --logo-type sixel "$@"
+      else
+        exec fastfetch --logo-type chafa "$@"
+      fi
+    '')
+  ];
+
   programs.fastfetch = {
     enable = true;
 

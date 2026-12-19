@@ -3,6 +3,11 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.9
+- Fixed "Gi=0;ENOTSUPPORTED:" appearing in the prompt when opening a
+  terminal in Konsole (and other terminals without kitty's image support):
+  the startup logo is now drawn the way each terminal supports.
+
 ## 1.0.8
 - Fixed updates (and Home Manager at startup) failing on Plasma with
   "~/.gtkrc-2.0.backup would be clobbered": Plasma rewrites that file at
