@@ -7,7 +7,7 @@ import sys
 from PySide6.QtCore import QProcess, Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
-    QApplication, QLabel, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+    QApplication, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
 
 
@@ -71,11 +71,16 @@ class Window(QWidget):
         if code == 0:
             self.title.setText("Update installed")
             self.info.setText("Restart the computer when it suits you to finish the update.")
-            QMessageBox.information(self, "TLTnix Update", "The update is installed.")
+            # The update is finished: the button now closes the window.
+            self.button.clicked.disconnect()
+            self.button.clicked.connect(self.close)
+            self.button.setText("Done")
         else:
             self.title.setText("The update didn't finish")
             self.info.setText("Nothing was changed. You can try again later; the details are below.")
-            self.button.setEnabled(True)
+            self.button.setText("Try again")
+        self.button.setEnabled(True)
+        self.button.setFocus()
 
 
 if __name__ == "__main__":
