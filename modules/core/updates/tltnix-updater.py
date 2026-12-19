@@ -7,7 +7,7 @@ import sys
 from PySide6.QtCore import QProcess, Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
-    QApplication, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+    QApplication, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
 
 
@@ -29,9 +29,17 @@ class Window(QWidget):
         self.button = QPushButton("Update now")
         self.button.setDefault(True)
         self.button.clicked.connect(self.apply)
+        # Shown once an update is installed.
+        self.restart = QPushButton("Restart now")
+        self.restart.clicked.connect(lambda: subprocess.Popen(["systemctl", "reboot"]))
+        self.restart.hide()
+        buttons = QHBoxLayout()
+        buttons.addWidget(self.restart)
+        buttons.addWidget(self.button)
         lay = QVBoxLayout(self)
-        for w in (self.title, self.info, self.text, self.button):
+        for w in (self.title, self.info, self.text):
             lay.addWidget(w)
+        lay.addLayout(buttons)
         self.check()
 
     def check(self):
@@ -70,7 +78,8 @@ class Window(QWidget):
     def done(self, code, _status):
         if code == 0:
             self.title.setText("Update installed")
-            self.info.setText("Restart the computer when it suits you to finish the update.")
+            self.info.setText("Restart the computer to finish the update, now or whenever it suits you.")
+            self.restart.show()
             # The update is finished: the button now closes the window.
             self.button.clicked.disconnect()
             self.button.clicked.connect(self.close)
