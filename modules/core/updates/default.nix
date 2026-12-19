@@ -21,7 +21,9 @@
     nativeBuildInputs = [pkgs.makeWrapper];
     installPhase = ''
       install -Dm755 ${./tltnix-update.sh} $out/libexec/tltnix-update
+      install -Dm755 ${./tltnix-update-root.sh} $out/libexec/tltnix-update-root
       makeWrapper $out/libexec/tltnix-update $out/bin/tltnix-update \
+        --set TLTNIX_ROOT_HELPER $out/libexec/tltnix-update-root \
         --set TLTNIX_HOST ${host} --set TLTNIX_REPO ${repo} \
         --set TLTNIX_FLAKE /home/${username}/tltnix \
         --prefix PATH : ${lib.makeBinPath [pkgs.git pkgs.coreutils pkgs.libnotify]}:/run/wrappers/bin:/run/current-system/sw/bin
@@ -59,7 +61,9 @@ in
       unitConfig.ConditionUser = username;
       wantedBy = ["timers.target"];
       timerConfig = {
-        OnStartupSec = "10min";
+        # A reminder shortly after every login, and daily while logged in,
+        # until the update is installed.
+        OnStartupSec = "2min";
         OnUnitActiveSec = "1d";
         Persistent = true;
       };

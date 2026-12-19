@@ -21,9 +21,10 @@ check)
   if differs; then
     echo "update-available"
     if [ "${2:-}" = "--notify" ]; then
-      action=$(notify-send --app-name "TLTnix" --icon tltnix --wait \
+      # --expire-time 0: stays on screen until clicked or closed (no timeout).
+      action=$(notify-send --app-name "TLTnix" --icon tltnix --expire-time 0 --wait \
         --action "open=Update" "Updates available" \
-        "A TLTnix update with new features or security fixes is ready." 2>/dev/null)
+        "A TLTnix update with new features or security fixes is ready. Click Update to install it." 2>/dev/null)
       [ "$action" = "open" ] && exec tltnix-updater
     fi
     exit 0
@@ -51,7 +52,8 @@ apply)
     commit -q -m "TLTnix update ($(git rev-parse --short "upstream/$BRANCH"))" || true
   echo "== Rebuilding the system (this can take a while)"
   # pkexec clears the environment; pass PATH on so nix finds git and friends.
-  if pkexec env PATH="$PATH" nixos-rebuild switch --flake "$FLAKE#$HOST"; then
+  # The root helper also undoes a switch that failed halfway.
+  if pkexec env PATH="$PATH" "${TLTNIX_ROOT_HELPER:?}" "$FLAKE#$HOST"; then
     restart=no
     for part in kernel kernel-modules; do
       [ "$(readlink -f /run/booted-system/$part)" = "$(readlink -f /run/current-system/$part)" ] || restart=yes

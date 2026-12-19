@@ -18,6 +18,10 @@ in {
     # modules/core/overlays.nix are visible to Home Manager too.
     useGlobalPkgs = true;
     backupFileExtension = "backup";
+    # When a settings file Home Manager manages was replaced again (e.g. by
+    # changing a setting in Plasma), replace the old .backup instead of
+    # failing the update.
+    overwriteBackup = true;
     extraSpecialArgs = {
       inherit inputs username host profile pkgs tltnix;
     };

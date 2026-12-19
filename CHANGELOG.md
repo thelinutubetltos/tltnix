@@ -3,6 +3,18 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.8
+- Fixed updates (and Home Manager at startup) failing on Plasma with
+  "~/.gtkrc-2.0.backup would be clobbered": Plasma rewrites that file at
+  every login, so TLTnix's GTK 2 settings now live in
+  ~/.config/gtk-2.0/gtkrc instead. Old backups are also replaced now
+  rather than stopping an update.
+- The "Updates available" notification now stays on screen until it's
+  clicked or closed, and comes back 2 minutes after every login (and daily)
+  until the update is installed.
+- If an update fails partway through, TLTnix Update now also switches the
+  running system back to the version you had, so nothing is changed.
+
 ## 1.0.7
 - Simpler startup menu: just TLTnix plus "Roll back 1" and "Roll back 2"
   (the two versions before it, with their dates), shown for 10 seconds.

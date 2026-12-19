@@ -4,6 +4,7 @@
   pkgs,
   lib,
   host,
+  config,
   ...
 }: let
   dark = ((import ../../hosts/${host}/variables.nix).theme or "dark") == "dark";
@@ -14,6 +15,10 @@
 in {
   gtk = {
     gtk4.theme = lib.mkForce null;
+    # Keep Home Manager's GTK 2 settings out of ~/.gtkrc-2.0: Plasma rewrites
+    # that file at every login, which made Home Manager fail at startup and
+    # during updates ("backup would be clobbered").
+    gtk2.configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
     iconTheme = {
       name =
         if dark
