@@ -59,15 +59,18 @@ class Window(QWidget):
         self.title.setText("Checking for updates…")
         QApplication.processEvents()
         code, out = run("check")
+        have = run("version")[1]
         if code == 0:
-            self.title.setText("An update is available")
+            new = run("remote-version")[1]
+            self.title.setText("Update available: TLTnix %s → %s" % (have, new) if new and have
+                               else "An update is available")
             self.info.setText("It brings new TLTnix features and/or security fixes. "
                               "Click Update now; you'll be asked for your password. "
                               "Keep the computer plugged in and online while it runs.")
             self.text.setPlainText("What's new:\n\n" + run("notes")[1])
             self.button.setEnabled(True)
         elif code == 1:
-            self.title.setText("TLTnix is up to date")
+            self.title.setText("TLTnix %s is up to date" % have if have else "TLTnix is up to date")
             self.info.setText("There's nothing to install right now.")
             self.text.setPlainText("Recent TLTnix changes:\n\n" + run("notes")[1])
             self.button.setEnabled(False)
@@ -90,7 +93,8 @@ class Window(QWidget):
 
     def done(self, code, _status):
         if code == 0:
-            self.title.setText("Update installed")
+            have = run("version")[1]
+            self.title.setText("TLTnix %s installed" % have if have else "Update installed")
             if restart_needed():
                 self.info.setText("Restart the computer to finish the update, now or whenever it suits you.")
                 self.restart.show()

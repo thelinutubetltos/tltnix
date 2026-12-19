@@ -3,6 +3,11 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.11
+- The exact TLTnix version is shown everywhere: in fastfetch when a
+  terminal opens, and in TLTnix Update ("TLTnix 1.0.11 is up to date",
+  "Update available: TLTnix 1.0.10 → 1.0.11").
+
 ## 1.0.10
 - The TLT logo in Konsole no longer sits in a black box: it is drawn on
   the terminal's own background colour.

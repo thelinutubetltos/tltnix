@@ -30,6 +30,10 @@ check)
     exit 0
   fi
   echo "up-to-date"; exit 1 ;;
+version)
+  tr -d '"[:space:]' < "$FLAKE/version.nix"; echo ;;
+remote-version)
+  git show "upstream/$BRANCH:version.nix" 2>/dev/null | tr -d '"[:space:]'; echo ;;
 notes)
   git log --format='• %s (%cs)' -n 15 "upstream/$BRANCH" ;;
 apply)
