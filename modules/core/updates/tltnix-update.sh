@@ -52,7 +52,12 @@ apply)
   echo "== Rebuilding the system (this can take a while)"
   # pkexec clears the environment; pass PATH on so nix finds git and friends.
   if pkexec env PATH="$PATH" nixos-rebuild switch --flake "$FLAKE#$HOST"; then
-    echo "== Done. Some changes take effect after a restart."
+    restart=no
+    for part in kernel kernel-modules; do
+      [ "$(readlink -f /run/booted-system/$part)" = "$(readlink -f /run/current-system/$part)" ] || restart=yes
+    done
+    if [ "$restart" = yes ]; then echo "== Done. Restart the computer to finish the update."
+    else echo "== Done. Everything is ready to use."; fi
   else
     echo "== The update failed; putting everything back as it was."
     git reset -q --hard "$before"

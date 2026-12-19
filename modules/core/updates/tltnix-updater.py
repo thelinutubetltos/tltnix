@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """TLTnix Update: shows whether a TLTnix update is available, what's new, and
 installs it with one click (runs `tltnix-update apply`)."""
+import os
 import subprocess
 import sys
 
@@ -9,6 +10,18 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
     QApplication, QHBoxLayout, QLabel, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
 )
+
+
+def restart_needed():
+    """True when the running system can't take the update without a restart:
+    the kernel or its drivers differ from what was booted. (The initrd is
+    left out: it changes often and is only used while starting up.)"""
+    for part in ("kernel", "kernel-modules"):
+        booted = os.path.realpath("/run/booted-system/" + part)
+        current = os.path.realpath("/run/current-system/" + part)
+        if booted != current:
+            return True
+    return False
 
 
 def run(*args):
@@ -78,8 +91,11 @@ class Window(QWidget):
     def done(self, code, _status):
         if code == 0:
             self.title.setText("Update installed")
-            self.info.setText("Restart the computer to finish the update, now or whenever it suits you.")
-            self.restart.show()
+            if restart_needed():
+                self.info.setText("Restart the computer to finish the update, now or whenever it suits you.")
+                self.restart.show()
+            else:
+                self.info.setText("Everything is ready to use. No restart needed.")
             # The update is finished: the button now closes the window.
             self.button.clicked.disconnect()
             self.button.clicked.connect(self.close)
