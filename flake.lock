@@ -245,15 +245,13 @@
       "locked": {
         "lastModified": 1795205588,
         "narHash": "sha256-PrZjh1krQ3/L57kac5tVMInWY0o+LwChZqyFmuh6xKM=",
-        "ref": "refs/heads/main",
         "rev": "39e6070eaa9c1e4594916abc0cd615bdf7e1d608",
-        "revCount": 26,
-        "type": "git",
-        "url": "https://codeberg.org/justaguylinux/ghee.git"
+        "type": "tarball",
+        "url": "https://codeberg.org/api/v1/repos/justaguylinux/ghee/archive/39e6070eaa9c1e4594916abc0cd615bdf7e1d608.tar.gz"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/justaguylinux/ghee.git"
+        "type": "tarball",
+        "url": "https://codeberg.org/justaguylinux/ghee/archive/39e6070eaa9c1e4594916abc0cd615bdf7e1d608.tar.gz"
       }
     },
     "gnome-shell": {

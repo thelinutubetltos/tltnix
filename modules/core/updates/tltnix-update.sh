@@ -50,7 +50,8 @@ apply)
   git -c user.name="TLTnix updater" -c user.email=updater@tltnix.invalid \
     commit -q -m "TLTnix update ($(git rev-parse --short "upstream/$BRANCH"))" || true
   echo "== Rebuilding the system (this can take a while)"
-  if pkexec nixos-rebuild switch --flake "$FLAKE#$HOST"; then
+  # pkexec clears the environment; pass PATH on so nix finds git and friends.
+  if pkexec env PATH="$PATH" nixos-rebuild switch --flake "$FLAKE#$HOST"; then
     echo "== Done. Some changes take effect after a restart."
   else
     echo "== The update failed; putting everything back as it was."

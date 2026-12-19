@@ -656,7 +656,10 @@ def run():
     hostdir = os.path.join(flake, "hosts", hostname)
     try:
         sh(["mkdir", "-p", home])
-        sh(["cp", "-rL", "--no-preserve=mode,ownership", TLTNIX_SRC, flake])
+        # Keep the executable flag on scripts (so ~/tltnix matches the public
+        # release exactly), but make everything writable.
+        sh(["cp", "-rL", "--preserve=mode", "--no-preserve=ownership", TLTNIX_SRC, flake])
+        sh(["chmod", "-R", "u+w", flake])
         sh(["mkdir", "-p", hostdir])
         sh(["cp", os.path.join(flake, "hosts/_template/host-packages.nix"), hostdir])
     except subprocess.CalledProcessError as e:

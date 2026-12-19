@@ -39,7 +39,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     ghee = {
-      url = "git+https://codeberg.org/justaguylinux/ghee.git";
+      # Archive download, not git: rebuilds (updates, theme changes) run as
+      # admin without git on PATH, and a git+https input fails there.
+      url = "https://codeberg.org/justaguylinux/ghee/archive/39e6070eaa9c1e4594916abc0cd615bdf7e1d608.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     alejandra = {

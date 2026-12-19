@@ -275,7 +275,8 @@ class Window(QWidget):
         self.proc.setProcessChannelMode(QProcess.MergedChannels)
         self.proc.readyReadStandardOutput.connect(self.read_output)
         self.proc.finished.connect(self.done)
-        self.proc.start("pkexec", ["nixos-rebuild", "switch", "--flake", "%s#%s" % (FLAKE, self.host)])
+        # pkexec clears the environment; pass PATH on so nix finds git and friends.
+        self.proc.start("pkexec", ["env", "PATH=" + os.environ.get("PATH", ""), "nixos-rebuild", "switch", "--flake", "%s#%s" % (FLAKE, self.host)])
 
     def read_output(self):
         chunk = bytes(self.proc.readAllStandardOutput()).decode(errors="replace")
