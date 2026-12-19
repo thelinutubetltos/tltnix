@@ -3,6 +3,10 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.7
+- Simpler startup menu: just TLTnix plus "Roll back 1" and "Roll back 2"
+  (the two versions before it, with their dates), shown for 10 seconds.
+
 ## 1.0.6
 - Added this changelog.
 

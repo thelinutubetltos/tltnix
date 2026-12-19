@@ -8,6 +8,7 @@
 in {
   imports = [
     ./boot.nix
+    ./boot-menu.nix
     ./browser.nix
     ./desktop.nix
     ./wallpapers.nix
