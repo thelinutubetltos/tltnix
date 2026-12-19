@@ -6,7 +6,9 @@
 # for the terminal it runs in: kitty's image protocol where it's fully
 # supported, sixel in Konsole, and coloured text (chafa) anywhere else. (Forcing
 # kitty's protocol in Konsole left "Gi=0;ENOTSUPPORTED:" in the prompt.)
-{pkgs, ...}: {
+{pkgs, ...}: let
+  logoFile = ../../../assets/branding/tltnix-logo-512.png;
+in {
   home.packages = [
     (pkgs.writeShellScriptBin "tltnix-fastfetch" ''
       if [ -n "''${KITTY_WINDOW_ID:-}" ] || [ "''${TERM:-}" = xterm-kitty ] ||
@@ -14,6 +16,29 @@
          [ "''${TERM_PROGRAM:-}" = WezTerm ]; then
         exec fastfetch "$@"
       elif [ -n "''${KONSOLE_VERSION:-}" ]; then
+        # Sixel has no transparency, so put the logo on Konsole's own
+        # background colour (from the active profile's colour scheme).
+        find_file() {
+          for d in "$HOME/.local/share/konsole" /run/current-system/sw/share/konsole; do
+            [ -f "$d/$1" ] && { echo "$d/$1"; return; }
+          done
+        }
+        prof=$(sed -n 's/^DefaultProfile=//p' "$HOME/.config/konsolerc" /etc/xdg/konsolerc 2>/dev/null | head -1)
+        scheme=$(sed -n 's/^ColorScheme=//p' "$(find_file "''${prof:-none}")" 2>/dev/null | head -1)
+        bg=$(awk -F= '/^\[Background\]/{f=1; next} /^\[/{f=0} f && $1=="Color"{print $2; exit}' \
+             "$(find_file "''${scheme:-none}.colorscheme")" 2>/dev/null)
+        logo=""
+        if [ -n "$bg" ]; then
+          cache="''${XDG_CACHE_HOME:-$HOME/.cache}/tltnix"
+          logo="$cache/fastfetch-logo-$(echo "$bg" | tr -c '0-9\n' -).png"
+          if [ ! -s "$logo" ]; then
+            mkdir -p "$cache"
+            ${pkgs.imagemagick}/bin/magick ${logoFile} -background "rgb($bg)" -flatten -alpha off "$logo" 2>/dev/null || logo=""
+          fi
+        fi
+        if [ -n "$logo" ]; then
+          exec fastfetch --logo-type sixel --logo "$logo" "$@"
+        fi
         exec fastfetch --logo-type sixel "$@"
       else
         exec fastfetch --logo-type chafa "$@"
@@ -34,7 +59,7 @@
       };
 
       logo = {
-        source = ../../../assets/branding/tltnix-logo-512.png;
+        source = logoFile;
         type = "kitty-direct";
         height = 10;
         width = 20;

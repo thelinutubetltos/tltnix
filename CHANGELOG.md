@@ -3,6 +3,10 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.10
+- The TLT logo in Konsole no longer sits in a black box: it is drawn on
+  the terminal's own background colour.
+
 ## 1.0.9
 - Fixed "Gi=0;ENOTSUPPORTED:" appearing in the prompt when opening a
   terminal in Konsole (and other terminals without kitty's image support):
