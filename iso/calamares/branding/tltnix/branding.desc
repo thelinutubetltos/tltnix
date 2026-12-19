@@ -1,0 +1,37 @@
+---
+componentName:  tltnix
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+windowExpanding:    normal
+windowSize: 900px,600px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         TLTnix
+    shortProductName:    TLTnix
+    version:             "1.0"
+    shortVersion:        "1.0"
+    versionedName:       TLTnix 1.0
+    shortVersionedName:  TLTnix 1.0
+    bootloaderEntryName: TLTnix
+    productUrl:          https://github.com/thelinutubetltos/tltnix
+    supportUrl:          https://github.com/thelinutubetltos/tltnix/issues
+    knownIssuesUrl:      https://github.com/thelinutubetltos/tltnix/issues
+    releaseNotesUrl:     https://github.com/thelinutubetltos/tltnix
+
+images:
+    productIcon:         "tltnix-logo.svg"
+    productLogo:         "tltnix-logo.png"
+    productWelcome:      "tltnix-wordmark.png"
+
+# Catppuccin Macchiato, the TLTnix palette
+style:
+   SidebarBackground:        "#1e2030"
+   SidebarText:              "#cad3f5"
+   SidebarTextCurrent:       "#181926"
+   SidebarBackgroundCurrent: "#c6a0f6"
+
+slideshow:               "show.qml"
+slideshowAPI: 2

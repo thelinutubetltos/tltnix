@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""TLTnix Update: shows whether a TLTnix update is available, what's new, and
+installs it with one click (runs `tltnix-update apply`)."""
+import subprocess
+import sys
+
+from PySide6.QtCore import QProcess, Qt
+from PySide6.QtGui import QIcon
+from PySide6.QtWidgets import (
+    QApplication, QLabel, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget,
+)
+
+
+def run(*args):
+    p = subprocess.run(["tltnix-update", *args], capture_output=True, text=True)
+    return p.returncode, (p.stdout + p.stderr).strip()
+
+
+class Window(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("TLTnix Update")
+        self.setWindowIcon(QIcon.fromTheme("tltnix"))
+        self.resize(640, 480)
+        self.title = QLabel(alignment=Qt.AlignCenter)
+        self.title.setStyleSheet("font-size: 20px; font-weight: bold;")
+        self.info = QLabel(wordWrap=True, alignment=Qt.AlignCenter)
+        self.text = QPlainTextEdit(readOnly=True)
+        self.button = QPushButton("Update now")
+        self.button.setDefault(True)
+        self.button.clicked.connect(self.apply)
+        lay = QVBoxLayout(self)
+        for w in (self.title, self.info, self.text, self.button):
+            lay.addWidget(w)
+        self.check()
+
+    def check(self):
+        self.title.setText("Checking for updates…")
+        QApplication.processEvents()
+        code, out = run("check")
+        if code == 0:
+            self.title.setText("An update is available")
+            self.info.setText("It brings new TLTnix features and/or security fixes. "
+                              "Click Update now; you'll be asked for your password. "
+                              "Keep the computer plugged in and online while it runs.")
+            self.text.setPlainText("What's new:\n\n" + run("notes")[1])
+            self.button.setEnabled(True)
+        elif code == 1:
+            self.title.setText("TLTnix is up to date")
+            self.info.setText("There's nothing to install right now.")
+            self.text.setPlainText("Recent TLTnix changes:\n\n" + run("notes")[1])
+            self.button.setEnabled(False)
+        else:
+            self.title.setText("Couldn't check for updates")
+            self.info.setText("Check your internet connection and try again later.")
+            self.button.setEnabled(False)
+
+    def apply(self):
+        self.button.setEnabled(False)
+        self.title.setText("Updating…")
+        self.info.setText("This can take a while. Don't turn off the computer.")
+        self.text.clear()
+        self.proc = QProcess(self)
+        self.proc.setProcessChannelMode(QProcess.MergedChannels)
+        self.proc.readyReadStandardOutput.connect(
+            lambda: self.text.appendPlainText(bytes(self.proc.readAllStandardOutput()).decode(errors="replace").rstrip()))
+        self.proc.finished.connect(self.done)
+        self.proc.start("tltnix-update", ["apply"])
+
+    def done(self, code, _status):
+        if code == 0:
+            self.title.setText("Update installed")
+            self.info.setText("Restart the computer when it suits you to finish the update.")
+            QMessageBox.information(self, "TLTnix Update", "The update is installed.")
+        else:
+            self.title.setText("The update didn't finish")
+            self.info.setText("Nothing was changed. You can try again later; the details are below.")
+            self.button.setEnabled(True)
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    app.setDesktopFileName("tltnix-updater")
+    w = Window()
+    w.show()
+    sys.exit(app.exec())

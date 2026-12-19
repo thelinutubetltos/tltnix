@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "tltnix"
+interface:  "python"
+script:     "main.py"
