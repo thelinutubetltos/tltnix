@@ -28,6 +28,8 @@ in {
   # The TLTnix flake the installer copies to ~/tltnix on the new system
   # (only the distro: hosts/_template, no personal hosts or wallpapers).
   environment.etc."tltnix-src".source = tltnixSrc;
+  # Supported fingerprint readers, for the installer's detection.
+  environment.etc."tltnix-libfprint.hwdb".source = "${pkgs.libfprint}/lib/udev/hwdb.d/60-autosuspend-libfprint-2.hwdb";
 
   # The live desktop wears the TLTnix theme too.
   imports = [../modules/core/plasma-theme.nix ../modules/core/branding.nix];

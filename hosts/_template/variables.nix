@@ -37,6 +37,9 @@
   autoUpdates = true;
   # Let a trusted helper connect through Tailscale: `tltnix-remote-help on`.
   remoteHelp = false;
+  # Unlock with a fingerprint (the installer turns this on when it finds a
+  # supported reader). Record a finger in System Settings > Users.
+  fingerprint = @FINGERPRINT@;
   thunarEnable = false; # also add Thunar next to your file manager
   enableNFS = false;
 

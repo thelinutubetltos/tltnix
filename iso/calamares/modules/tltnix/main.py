@@ -3,6 +3,7 @@
 import configparser
 import json
 import libcalamares
+import glob
 import os
 import subprocess
 import re
@@ -496,6 +497,34 @@ def detect_gpu():
     return profile, ids, rocm
 
 
+FPRINT_HWDB = "/etc/tltnix-libfprint.hwdb"
+
+
+def detect_fingerprint():
+    """True when a fingerprint reader that Linux supports is plugged in.
+    libfprint's hwdb lists supported USB ids first, then known unsupported
+    ones; only the first part counts."""
+    supported = set()
+    try:
+        with open(FPRINT_HWDB) as f:
+            for line in f:
+                if line.startswith("# Known unsupported"):
+                    break
+                m = re.match(r"usb:v([0-9A-Fa-f]{4})p([0-9A-Fa-f]{4})", line)
+                if m:
+                    supported.add((m.group(1).lower(), m.group(2).lower()))
+    except OSError:
+        return False
+    for dev in glob.glob("/sys/bus/usb/devices/*"):
+        try:
+            with open(os.path.join(dev, "idVendor")) as v, open(os.path.join(dev, "idProduct")) as p:
+                if (v.read().strip().lower(), p.read().strip().lower()) in supported:
+                    return True
+        except OSError:
+            continue
+    return False
+
+
 def console_keymap(gs):
     if gs.value("keyboardVConsoleKeymap"):
         return gs.value("keyboardVConsoleKeymap").strip()
@@ -686,6 +715,7 @@ def run():
         "LOCALAI": "true" if local_ai else "false",
         "LOCALAIIMAGES": "true" if local_ai_images else "false",
         "HOSTID": host_id,
+        "FINGERPRINT": "true" if detect_fingerprint() else "false",
     }
     for key, value in subs.items():
         variables = variables.replace("@{}@".format(key), value)

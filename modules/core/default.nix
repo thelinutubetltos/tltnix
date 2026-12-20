@@ -10,6 +10,7 @@ in {
     ./boot.nix
     ./boot-menu.nix
     ./remote-help.nix
+    ./fingerprint.nix
     ./browser.nix
     ./desktop.nix
     ./wallpapers.nix

@@ -3,6 +3,13 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.14
+- Fingerprint unlock (`fingerprint = true;`; new installs turn it on when
+  they find a supported reader). Lock screen: password or finger. Login
+  screen and password prompts: type the password, or press Enter with it
+  empty and then swipe. Record a finger in System Settings > Users >
+  Configure Fingerprint Authentication.
+
 ## 1.0.13
 - Webcam fix: the OBS virtual camera no longer shows up as a black "Dummy
   video device" (it was the first camera, so Messenger, browsers and camera
