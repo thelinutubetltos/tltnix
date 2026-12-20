@@ -59,4 +59,5 @@ in {
 // lib.optionalAttrs (desktop == "plasma") {
   tltnix.plasmaTheme = theme;
   tltnix.plasmaScheme = scheme;
+  tltnix.plasmaWallpaper = vars.stylixImage or null;
 }

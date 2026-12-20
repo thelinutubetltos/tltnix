@@ -108,6 +108,12 @@
         konsole = "TLTnix";
       }
     else themes.${variant};
+  # The host's wallpaper choice (stylixImage) wins over the theme's default,
+  # like on every other desktop.
+  wallpaper =
+    if config.tltnix.plasmaWallpaper != null
+    then config.tltnix.plasmaWallpaper
+    else t.wallpaper;
 
   # The chosen scheme as a KDE color scheme. Its color groups also go into
   # /etc/xdg/kdeglobals, which is where Plasma reads the active colors.
@@ -254,7 +260,7 @@
     marker="''${XDG_STATE_HOME:-$HOME/.local/state}/tltnix/plasma-wallpaper-set"
     [ -e "$marker" ] && exit 0
     sleep 3
-    ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${t.wallpaper} && {
+    ${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-wallpaperimage ${wallpaper} && {
       # The TLTnix logo on the start-menu button (icon "tltnix", branding.nix).
       ${pkgs.kdePackages.qttools}/bin/qdbus org.kde.plasmashell /PlasmaShell \
         org.kde.PlasmaShell.evaluateScript '${launcherIconJs}'
@@ -272,6 +278,11 @@ in {
     type = lib.types.enum ["dark" "light"];
     default = "dark";
     description = "Default TLTnix Plasma theme (both are installed).";
+  };
+  options.tltnix.plasmaWallpaper = lib.mkOption {
+    type = lib.types.nullOr lib.types.path;
+    default = null;
+    description = "The host's wallpaper (stylixImage), or null for the theme's default.";
   };
   options.tltnix.plasmaScheme = lib.mkOption {
     type = lib.types.nullOr lib.types.attrs;
@@ -344,8 +355,8 @@ in {
       # Nested KDE group; written by hand because toINI escapes the brackets.
       "xdg/kscreenlockerrc".text = ''
         [Greeter][Wallpaper][org.kde.image][General]
-        Image=file://${t.wallpaper}
-        PreviewImage=file://${t.wallpaper}
+        Image=file://${wallpaper}
+        PreviewImage=file://${wallpaper}
       '';
       "xdg/konsolerc".text = lib.generators.toINI {} {
         "Desktop Entry".DefaultProfile = "${t.konsole}.profile";

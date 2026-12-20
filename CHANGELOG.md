@@ -3,6 +3,13 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.17
+- Installer: usernames that are also shell command names (test, echo, cat,
+  time, ...) are refused on the Users page. They made the install fail at
+  the very end.
+- KDE Plasma now uses the wallpaper chosen in variables.nix (stylixImage),
+  like every other desktop, instead of always the theme's default.
+
 ## 1.0.16
 - Password windows (updates, TLTnix Theme) now ask for the fingerprint
   first: just swipe. Typing the password works after 10 seconds or 3 failed
