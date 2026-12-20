@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TLTnix: a beautiful Linux desktop that takes care of itself</title>
+<meta name="description" content="TLTnix is a ready-to-use Linux desktop built on NixOS: pick from 7 desktops and 135 color schemes, get updates with one click, roll back any time. Offered, customized and created by The Linux Tube.">
+<link rel="icon" href="img/tltnix-icon-64.png">
+<style>
+  :root {
+    --bg: #181926; --bg2: #1e2030; --card: #24273a; --line: #363a4f;
+    --text: #cad3f5; --muted: #a5adcb; --accent: #c6a0f6; --accent2: #8aadf4;
+    --good: #a6da95;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(24,25,38,.92);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700;
+               font-size: 20px; color: var(--text); text-decoration: none; margin-right: auto; }
+  nav .brand img { width: 32px; height: 32px; }
+  nav a.link { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a.link:hover { color: var(--text); }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 10px; font-weight: 700;
+         text-decoration: none; background: linear-gradient(135deg, var(--accent), var(--accent2));
+         color: #181926; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.small { padding: 8px 16px; font-size: 15px; }
+  header.hero { padding: 72px 0 40px; text-align: center; }
+  header.hero img.logo { width: 120px; height: 120px; }
+  header.hero h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.1; margin: 18px 0 12px; }
+  header.hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2));
+                         -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header.hero p.lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+  .credit { color: var(--muted); font-size: 15px; margin-top: 18px; }
+  .hero-shot { margin: 44px auto 0; max-width: 1000px; border-radius: 14px; overflow: hidden;
+               border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 34px; margin: 0 0 10px; }
+  section p.sub { color: var(--muted); margin: 0 0 32px; max-width: 760px; }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .card .icon { font-size: 26px; margin-bottom: 8px; }
+  .star { border-color: var(--accent); }
+  .desktops { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+  .desk { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .desk img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; cursor: zoom-in; }
+  .desk div { padding: 14px 18px 18px; }
+  .desk h3 { margin: 0 0 4px; font-size: 19px; }
+  .desk p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px;
+         background: var(--bg2); border: 1px solid var(--line); color: var(--muted); margin-left: 6px;
+         vertical-align: middle; font-weight: 400; }
+  .schemes-tools { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; }
+  .schemes-tools input { flex: 1; min-width: 220px; padding: 11px 14px; border-radius: 10px;
+         border: 1px solid var(--line); background: var(--bg2); color: var(--text); font-size: 16px; }
+  .schemes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .scheme { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .scheme img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: var(--bg2); }
+  .scheme span { display: block; padding: 7px 10px; font-size: 14px; color: var(--muted);
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  table.compare { width: 100%; border-collapse: collapse; background: var(--card);
+                  border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  table.compare th, table.compare td { text-align: left; padding: 14px 16px; vertical-align: top;
+                  border-bottom: 1px solid var(--line); font-size: 16px; }
+  table.compare th { background: var(--bg2); font-size: 15px; color: var(--muted); }
+  table.compare td:first-child { font-weight: 600; width: 22%; }
+  table.compare td:nth-child(2) { color: var(--muted); width: 36%; }
+  table.compare td:nth-child(3) { color: var(--text); }
+  table.compare tr:last-child td { border-bottom: 0; }
+  .steps { counter-reset: s; display: grid; gap: 14px; }
+  .steps .card { position: relative; padding-left: 70px; }
+  .steps .card::before { counter-increment: s; content: counter(s); position: absolute; left: 20px; top: 20px;
+         width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+         background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #181926; }
+  code, .mono { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 14px; }
+  .sum { word-break: break-all; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px;
+         padding: 10px 12px; display: block; margin-top: 8px; }
+  .dl { display: flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .dl .meta { color: var(--muted); font-size: 15px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 36px 0 50px; color: var(--muted); font-size: 15px; }
+  footer a { color: var(--muted); }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; place-items: center;
+          z-index: 50; cursor: zoom-out; padding: 20px; }
+  .zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+  .zoom.on { display: grid; }
+  @media (max-width: 720px) { nav a.link { display: none; } table.compare td, table.compare th { padding: 10px; font-size: 14px; } }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="img/tltnix-icon-64.png" alt="">TLTnix</a>
+  <a class="link" href="#why">Why TLTnix</a>
+  <a class="link" href="#desktops">Desktops</a>
+  <a class="link" href="#colors">Colors</a>
+  <a class="link" href="#compare">vs. NixOS</a>
+  <a class="btn small" href="#download">Download</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <img class="logo" src="img/tltnix-logo-512.png" alt="TLTnix logo">
+  <h1>A beautiful Linux desktop<br><span>that takes care of itself.</span></h1>
+  <p class="lead">Pick your desktop and your colors, click through the installer, and you're done.
+     Updates arrive with a notification and install with one click, and if anything ever goes
+     wrong you can roll back from the startup menu. No terminal required.</p>
+  <a class="btn" href="#download">Download TLTnix 1.0.18</a>
+  &nbsp; <a class="btn ghost" href="#desktops">See the desktops</a>
+  <div class="credit">Offered, customized and created by <strong>The Linux Tube</strong>.</div>
+  <div class="hero-shot"><img src="img/desktops/hyprland.jpg" alt="TLTnix with the Hyprland desktop"></div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>What makes TLTnix different</h2>
+  <p class="sub">TLTnix is built on NixOS, one of the most reliable Linux systems there is. But plain
+     NixOS expects you to manage everything by typing commands and editing configuration files.
+     TLTnix does that work for you and adds what a desktop should have had all along.</p>
+  <div class="grid">
+    <div class="card star"><div class="icon">🔔</div><h3>Updates that just happen</h3>
+      <p>TLTnix checks for updates every day. When one is ready, a notification stays on screen until
+         you act on it. Click <b>Update</b>, enter your password or swipe your finger, and it installs:
+         security fixes and new features. It only asks you to restart when that's really needed.</p></div>
+    <div class="card star"><div class="icon">↩️</div><h3>Undo any update, like System Restore</h3>
+      <p>If an update ever fails, everything is put back automatically. And the startup menu always
+         offers <b>Roll back 1</b> and <b>Roll back 2</b> (with their dates): pick one and you're back
+         exactly where you were before that update.</p></div>
+    <div class="card star"><div class="icon">🎨</div><h3>135 color schemes</h3>
+      <p>Catppuccin, Nord, Gruvbox, Dracula, Tokyo Night, Rosé Pine and many more, each in Dark or
+         Light. The whole desktop changes color: the bar, the apps, the terminal. Change it any time
+         with the <b>TLTnix Theme</b> app.</p></div>
+    <div class="card"><div class="icon">🖥️</div><h3>7 desktops to choose from</h3>
+      <p>Classic and familiar (KDE Plasma, Cinnamon, Xfce, COSMIC) or fast and keyboard-driven
+         (Hyprland, Niri, Sway). Each one comes fully set up and themed.</p></div>
+    <div class="card"><div class="icon">🧭</div><h3>A friendly installer</h3>
+      <p>Choose your desktop, colors (with live previews), terminal, browser, text editor and file
+         manager. Your graphics card and fingerprint reader are detected automatically.</p></div>
+    <div class="card"><div class="icon">🛍️</div><h3>An app store</h3>
+      <p>Thousands of apps from Flathub, installed with a click (Discover on Plasma, COSMIC Store on
+         COSMIC, Software on the others). Those apps keep themselves up to date too.</p></div>
+    <div class="card"><div class="icon">👆</div><h3>Fingerprint unlock</h3>
+      <p>On laptops with a supported reader: swipe to unlock the screen, approve updates and log in.
+         Your password always works too.</p></div>
+    <div class="card"><div class="icon">🤝</div><h3>Remote help</h3>
+      <p>Let someone you trust help you from anywhere in the world, through a private, encrypted
+         connection (Tailscale). Off unless you turn it on; no passwords to guess, nothing opened to the
+         internet.</p></div>
+    <div class="card"><div class="icon">🤖</div><h3>Optional private AI</h3>
+      <p>A ChatGPT-style assistant that runs entirely on your own computer, with web search and image
+         generation. Nothing you type leaves your PC.</p></div>
+    <div class="card"><div class="icon">💬</div><h3>Ready for everyday life</h3>
+      <p>Facebook and Messenger as apps in the menu (video calls included), working webcams, and
+         beautiful TLTnix wallpapers. The login screen matches your wallpaper.</p></div>
+    <div class="card"><div class="icon">🔎</div><h3>Always know your version</h3>
+      <p><b>TLTnix Update</b> shows the exact version you're on and what's new, and every release is
+         listed in the changelog. Handy when someone is helping you.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Safe by default</h3>
+      <p>Optional full-disk encryption in the installer, remote login off, a startup menu that can't be
+         tampered with, and a system that is rebuilt exactly the same way every time, so it doesn't
+         slowly break over the years.</p></div>
+  </div>
+</div></section>
+
+<section id="desktops"><div class="wrap">
+  <h2>Pick your desktop</h2>
+  <p class="sub">Every desktop is fully themed and ready to use, and each screenshot below uses a different
+     color scheme. Click a picture to see it full size.</p>
+  <div class="desktops">
+    <div class="desk"><img src="img/desktops/plasma.jpg" alt="KDE Plasma" loading="lazy"><div>
+      <h3>KDE Plasma <span class="tag">easiest</span></h3>
+      <p>Familiar layout with a start menu and taskbar, like Windows. Great for anyone new to Linux.
+         Shown with <i>Nord</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/cinnamon.jpg" alt="Cinnamon" loading="lazy"><div>
+      <h3>Cinnamon <span class="tag">familiar</span></h3>
+      <p>Simple and traditional, the desktop of Linux Mint. Shown with <i>Rosé Pine</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/xfce.jpg" alt="Xfce" loading="lazy"><div>
+      <h3>Xfce <span class="tag">light</span></h3>
+      <p>Light and fast, perfect for older computers. Shown with <i>Everforest</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/cosmic.jpg" alt="COSMIC" loading="lazy"><div>
+      <h3>COSMIC <span class="tag">modern</span></h3>
+      <p>The new desktop from System76, with a dock and optional tiling. Shown with <i>Dracula</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/hyprland.jpg" alt="Hyprland" loading="lazy"><div>
+      <h3>Hyprland <span class="tag">tiling</span></h3>
+      <p>Windows arrange themselves, with smooth animations and the Noctalia bar. Shown with
+         <i>Catppuccin Macchiato Mauve</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/niri.jpg" alt="Niri" loading="lazy"><div>
+      <h3>Niri <span class="tag">tiling</span></h3>
+      <p>Windows sit side by side on a strip you scroll through. Shown with <i>Tokyo Night</i>.</p></div></div>
+    <div class="desk"><img src="img/desktops/sway.jpg" alt="Sway" loading="lazy"><div>
+      <h3>Sway <span class="tag">tiling</span></h3>
+      <p>Classic, rock-solid tiling, driven by the keyboard. Shown with <i>Gruvbox</i>.</p></div></div>
+  </div>
+</div></section>
+
+<section id="colors"><div class="wrap">
+  <h2>135 color schemes</h2>
+  <p class="sub">Choose one in the installer, then change it whenever you like with <b>TLTnix Theme</b>
+     (in your app menu, or <b>Super + Alt + T</b> on the tiling desktops). Every scheme comes in Dark and Light.</p>
+  <div class="schemes-tools"><input id="q" type="search" placeholder="Search 135 schemes: try nord, catppuccin, gruvbox…" aria-label="Search color schemes"><span id="count" class="meta"></span></div>
+  <div class="schemes" id="schemes"></div>
+</div></section>
+
+<section id="compare"><div class="wrap">
+  <h2>TLTnix vs. plain NixOS</h2>
+  <p class="sub">Same rock-solid foundation, none of the homework.</p>
+  <table class="compare">
+    <tr><th>When you want to…</th><th>Plain NixOS</th><th>TLTnix</th></tr>
+    <tr><td>Get updates</td><td>Remember to run update commands in a terminal; nothing tells you
+        an update exists.</td><td>A notification appears; click <b>Update</b>, enter your password or swipe your finger.</td></tr>
+    <tr><td>Install and update quickly</td><td>Your computer has to build (compile) anything that isn't in
+        NixOS's own package store, which can take a long time on custom setups.</td>
+        <td>Everything TLTnix adds comes pre-built from the TLTnix package repo, so installs and updates
+        mostly just download. No waiting for extras to build.</td></tr>
+    <tr><td>Recover from a bad update</td><td>Pick from a long list of numbered "generations" at startup.</td>
+        <td>Failed updates undo themselves. The startup menu shows just <b>Roll back 1</b> and <b>Roll back 2</b>, with dates.</td></tr>
+    <tr><td>Know if you must restart</td><td>Guess, or compare system versions yourself.</td>
+        <td>TLTnix tells you, and only when it's needed.</td></tr>
+    <tr><td>Set up a desktop</td><td>Write configuration for it, then theme it by hand.</td>
+        <td>Pick one of 7 in the installer; it arrives fully themed.</td></tr>
+    <tr><td>Change colors</td><td>Edit theme settings for each program separately.</td>
+        <td>Pick one of 135 schemes in <b>TLTnix Theme</b>; everything follows.</td></tr>
+    <tr><td>Install apps</td><td>Look up package names and add them to a configuration file.</td>
+        <td>Use the app store, like on a phone.</td></tr>
+    <tr><td>Use your fingerprint</td><td>Configure the reader and login rules yourself.</td>
+        <td>Detected by the installer; record a finger in System Settings.</td></tr>
+    <tr><td>Get help from a friend</td><td>Set up remote access yourself.</td>
+        <td>Run <code>tltnix-remote-help on</code> and they can connect from anywhere.</td></tr>
+  </table>
+  <p class="sub" style="margin-top:18px">Power users lose nothing: your whole system is still described in
+     readable files in <code>~/tltnix</code>, and <code>rebuild</code> applies your changes.</p>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>Download TLTnix</h2>
+  <div class="card">
+    <div class="dl">
+      <a class="btn" href="https://pub-1ee244f9a1564512b6bc001035b6c1cd.r2.dev/1.0.18/tltnix-1.0.18-x86_64.iso">Download TLTnix 1.0.18 (3.5 GB)</a>
+      <div class="meta">64-bit PCs and laptops &middot; released December 20, 2026 &middot;
+        <a href="https://github.com/thelinutubetltos/tltnix/blob/release/CHANGELOG.md">What's new</a></div>
+    </div>
+    <p class="meta" style="margin:16px 0 0">SHA-256 checksum, to check your download is complete and untouched
+      (<a href="https://pub-1ee244f9a1564512b6bc001035b6c1cd.r2.dev/1.0.18/tltnix-1.0.18-x86_64.iso.sha256">.sha256 file</a>):<code class="sum">f725ce41a64208a7de73e3aa99cd2cd20e5bfb931b67fa5bae8eee7a6e4e0c06</code></p>
+  </div>
+
+  <h3 style="margin:36px 0 14px">How to install</h3>
+  <div class="steps">
+    <div class="card"><h3>Make a USB stick</h3><p>Use a USB stick of 8 GB or more (it will be erased).
+      Write the downloaded file to it with <a href="https://etcher.balena.io/">balenaEtcher</a> or
+      <a href="https://fedoraproject.org/workstation/download">Fedora Media Writer</a> (Windows, Mac or Linux),
+      or with <a href="https://rufus.ie/">Rufus</a> in <b>DD image mode</b>.</p></div>
+    <div class="card"><h3>Start from the USB stick</h3><p>Plug it in and restart. Open the boot menu
+      (usually <b>F12</b>, <b>F11</b>, <b>F8</b> or <b>Esc</b> right after switching on) and choose the USB stick.</p></div>
+    <div class="card"><h3>Connect to the internet and run the installer</h3><p>TLTnix downloads your
+      chosen desktop and apps during the install, so plug in a network cable or connect to Wi-Fi first.
+      Then open the installer, make your choices and let it finish. It can take a while; a slideshow
+      keeps you company.</p></div>
+    <div class="card"><h3>Restart and enjoy</h3><p>Remove the USB stick, restart, and log in. Updates
+      will find you from here on.</p></div>
+  </div>
+
+  <h3 style="margin:36px 0 14px">Questions</h3>
+  <details><summary>What computer do I need?</summary><p>A 64-bit PC or laptop. We recommend at least
+    4 GB of memory (8 GB or more for the tiling desktops with many apps, 16 GB+ for the private AI) and
+    40 GB of free disk space. It works with both newer (UEFI) and older (BIOS) computers, and with AMD,
+    Intel and NVIDIA graphics.</p></details>
+  <details><summary>Will it erase my computer?</summary><p>The installer lets you choose: erase the whole
+    disk, install next to Windows or another system (if there's room), or set up the disk yourself. You can
+    also encrypt the disk. Back up anything important first.</p></details>
+  <details><summary>Do I need to know NixOS?</summary><p>No. Everything everyday (updates, apps, colors,
+    settings) has a normal app. NixOS fans can still edit <code>~/tltnix</code> and run <code>rebuild</code>.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, free and open source under the MIT License. The source
+    is on <a href="https://github.com/thelinutubetltos/tltnix">GitHub</a>.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>TLTnix</strong> is offered, customized and created by <strong>The Linux Tube</strong>.
+     Source code, issues and changelog on <a href="https://github.com/thelinutubetltos/tltnix">GitHub</a>.</p>
+  <p>Built on <a href="https://nixos.org">NixOS</a>. TLTnix started from
+     <a href="https://gitlab.com/Zaney/zaneyos">ZaneyOS</a> by Tyler Kelley. Color schemes from the
+     <a href="https://github.com/noctalia-dev">Noctalia</a> project. Not affiliated with the NixOS Foundation.</p>
+</div></footer>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+
+<script>
+  const SCHEMES = [["adw", "ADW"], ["adw-green", "ADW-green"], ["alpenglow", "Alpenglow"], ["atuel", "Atuel"], ["aura", "Aura"], ["ayu", "Ayu"], ["ayu-blue", "Ayu Blue"], ["ayu-green", "Ayu Green"], ["ayu-red", "Ayu Red"], ["birds-of-paradise", "Birds of Paradise"], ["breeze", "Breeze"], ["catppuccin", "Catppuccin"], ["catppuccin-frappe-blue", "Catppuccin Frappe Blue"], ["catppuccin-frappe-green", "Catppuccin Frappe Green"], ["catppuccin-frappe-lavender", "Catppuccin Frappe Lavender"], ["catppuccin-frappe-mauve", "Catppuccin Frappe Mauve"], ["catppuccin-frappe-peach", "Catppuccin Frappe Peach"], ["catppuccin-frappe-pink", "Catppuccin Frappe Pink"], ["catppuccin-frappe-rosewater", "Catppuccin Frappe Rosewater"], ["catppuccin-frappe-sapphire", "Catppuccin Frappe Sapphire"], ["catppuccin-macchiato-blue", "Catppuccin Macchiato Blue"], ["catppuccin-macchiato-green", "Catppuccin Macchiato Green"], ["catppuccin-macchiato-lavender", "Catppuccin Macchiato Lavender"], ["catppuccin-macchiato-mauve", "Catppuccin Macchiato Mauve"], ["catppuccin-macchiato-peach", "Catppuccin Macchiato Peach"], ["catppuccin-macchiato-pink", "Catppuccin Macchiato Pink"], ["catppuccin-macchiato-rosewater", "Catppuccin Macchiato Rosewater"], ["catppuccin-macchiato-sapphire", "Catppuccin Macchiato Sapphire"], ["catppuccin-mocha-blue", "Catppuccin Mocha Blue"], ["catppuccin-mocha-green", "Catppuccin Mocha Green"], ["catppuccin-mocha-lavender", "Catppuccin Mocha Lavender"], ["catppuccin-mocha-maroon", "Catppuccin Mocha Maroon"], ["catppuccin-mocha-mauve-lavender", "Catppuccin Mocha Mauve-Lavender"], ["catppuccin-mocha-peach", "Catppuccin Mocha Peach"], ["catppuccin-mocha-pink", "Catppuccin Mocha Pink"], ["catppuccin-mocha-rosewater", "Catppuccin Mocha Rosewater"], ["catppuccin-mocha-sapphire", "Catppuccin Mocha Sapphire"], ["cattppuccin-abyssal", "Cattppuccin Abyssal"], ["cherry-blossom", "Cherry Blossom"], ["chocolatada", "Chocolatada"], ["coral-and-sea", "Coral and Sea"], ["cream", "Cream"], ["cream-autumn", "Cream Autumn"], ["cream-espresso", "Cream Espresso"], ["creamy-forest", "Creamy Forest"], ["cyberpunk", "Cyberpunk"], ["doomed", "Doomed"], ["dracula", "Dracula"], ["eldritch", "Eldritch"], ["everdeer", "Everdeer"], ["everforest", "Everforest"], ["everforest-alt", "Everforest Alt"], ["everforest-material", "Everforest Material"], ["fen", "Fen"], ["flexoki", "Flexoki"], ["frutilla", "Frutilla"], ["garnet", "Garnet"], ["github-dark", "GitHub Dark"], ["gnome", "Gnome"], ["gruber-darker", "Gruber Darker"], ["gruvbox", "Gruvbox"], ["gruvbox-hard", "Gruvbox Hard"], ["gruvbox-material", "Gruvbox Material"], ["gruvbox-material-hard", "Gruvbox Material Hard"], ["gruvbox-material-medium", "Gruvbox Material Medium"], ["gruvboxalt", "GruvboxAlt"], ["heartbox", "Heartbox"], ["hexa34c", "Hexa34C"], ["horizon", "Horizon"], ["inabakumori", "Inabakumori"], ["jiva", "Jiva"], ["jiva-lotus", "Jiva Lotus"], ["jiva-paper", "Jiva Paper"], ["kanagawa", "Kanagawa"], ["kanagawa-dragon", "Kanagawa Dragon"], ["kanagawa-kasumi", "Kanagawa Kasumi"], ["kanagawa-paper", "Kanagawa Paper"], ["kemuri", "Kemuri"], ["kemuri-koke", "Kemuri Koke"], ["kemuri-susu", "Kemuri Susu"], ["kitten", "Kitten"], ["koneko", "Koneko"], ["lilac-amoled", "Lilac AMOLED"], ["loam-hard", "Loam Hard"], ["loam-hard-forest", "Loam Hard Forest"], ["macaron", "Macaron"], ["matecito", "Matecito"], ["miasma", "Miasma"], ["mine", "Mine"], ["mizuki-akiyama", "Mizuki-Akiyama"], ["monet", "Monet"], ["monochrome", "Monochrome"], ["murasaki", "Murasaki"], ["murata", "Murata"], ["naysayer", "NaySayer"], ["neon-surf", "Neon Surf"], ["noctalia", "Noctalia"], ["noctalia-classic", "Noctalia Classic"], ["noctalia-legacy", "Noctalia legacy"], ["nord", "Nord"], ["nord-aurora", "Nord Aurora"], ["norman", "Norman"], ["norman-muted", "Norman Muted"], ["oasis-abyss", "Oasis Abyss"], ["occult-umbral", "Occult Umbral"], ["one", "One"], ["one-dark-two", "One Dark Two"], ["one-dark-warmer", "One Dark Warmer"], ["osaka-jade", "Osaka jade"], ["oxide", "Oxide"], ["oxocarbon", "Oxocarbon"], ["paradise", "Paradise"], ["peche", "Peche"], ["rose-pine-alt", "Rose Pine Alt"], ["rose-pine-moon", "Rose Pine Moon"], ["rose-pine-moon-alt", "Rose Pine Moon Alt"], ["rosey-amoled", "Rosey AMOLED"], ["rose-pine", "Rosé Pine"], ["seabed", "SeaBed"], ["seoul256", "Seoul256"], ["seoul256-hard", "Seoul256 Hard"], ["seoul256-soft", "Seoul256 Soft"], ["shien", "Shien"], ["shinonome", "Shinonome"], ["solarized", "Solarized"], ["solarized-osaka", "Solarized Osaka"], ["spiderman", "Spiderman"], ["sway-classic", "Sway Classic"], ["tokyo-night", "Tokyo Night"], ["tokyo-night-moon", "Tokyo Night Moon"], ["tokyo-night-storm", "Tokyo Night Storm"], ["tomorrow", "Tomorrow"], ["vesper", "Vesper"], ["weebpunk", "WeebPunk"], ["zenbones", "Zenbones"]];
+  const box = document.getElementById('schemes'), q = document.getElementById('q'), count = document.getElementById('count');
+  box.innerHTML = SCHEMES.map(([id, name]) =>
+    `<div class="scheme" data-n="${name.toLowerCase()} ${id}"><img src="img/schemes/${id}.jpg" alt="${name}" loading="lazy"><span title="${name}">${name}</span></div>`).join('');
+  const cards = [...box.children];
+  function filter() {
+    const t = q.value.trim().toLowerCase(); let n = 0;
+    cards.forEach(c => { const show = !t || c.dataset.n.includes(t); c.style.display = show ? '' : 'none'; n += show; });
+    count.textContent = n + ' of ' + cards.length;
+  }
+  q.addEventListener('input', filter); filter();
+  const zoom = document.getElementById('zoom');
+  document.querySelectorAll('.desk img, .hero-shot img, .scheme img').forEach(img =>
+    img.addEventListener('click', () => { zoom.firstElementChild.src = img.src; zoom.classList.add('on'); }));
+  zoom.addEventListener('click', () => zoom.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') zoom.classList.remove('on'); });
+</script>
+</body>
+</html>
