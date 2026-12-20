@@ -3,6 +3,11 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.19
+- COSMIC: fixed a missing wallpaper (plain dark background) on new
+  installs. Existing COSMIC installs get the TLTnix wallpaper back with
+  this update, unless you picked your own.
+
 ## 1.0.18
 - The full desktops (KDE Plasma, COSMIC, Xfce, Cinnamon) now use their own
   terminal, text editor and file manager, made to work together: Konsole/
