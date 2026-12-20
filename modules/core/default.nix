@@ -9,6 +9,7 @@ in {
   imports = [
     ./boot.nix
     ./boot-menu.nix
+    ./remote-help.nix
     ./browser.nix
     ./desktop.nix
     ./wallpapers.nix

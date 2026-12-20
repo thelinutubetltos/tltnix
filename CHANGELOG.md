@@ -3,6 +3,12 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.12
+- Remote help (optional, off by default): run `tltnix-remote-help on` in a
+  terminal to let someone you trust connect to this PC from anywhere to
+  help, through Tailscale (private and encrypted, nothing opened to the
+  internet, no passwords). `tltnix-remote-help off` turns it off.
+
 ## 1.0.11
 - The exact TLTnix version is shown everywhere: in fastfetch when a
   terminal opens, and in TLTnix Update ("TLTnix 1.0.11 is up to date",

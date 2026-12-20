@@ -35,6 +35,8 @@
   printEnable = true;
   # Daily check for TLTnix updates (security fixes, new features).
   autoUpdates = true;
+  # Let a trusted helper connect through Tailscale: `tltnix-remote-help on`.
+  remoteHelp = false;
   thunarEnable = false; # also add Thunar next to your file manager
   enableNFS = false;
 
