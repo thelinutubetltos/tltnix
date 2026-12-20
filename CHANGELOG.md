@@ -3,6 +3,10 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.20
+- COSMIC: Qt apps (TLTnix Update, TLTnix Theme, KDE apps) now follow the
+  color scheme too, instead of plain light gray.
+
 ## 1.0.19
 - COSMIC: fixed a missing wallpaper (plain dark background) on new
   installs. Existing COSMIC installs get the TLTnix wallpaper back with
