@@ -24,11 +24,31 @@ the app menu, and the TLTnix wallpapers.
 
 ## Updates
 
-TLTnix checks for updates once a day. When there is one, you get an
-*Updates available* notification; click **Update** and enter your password.
-Updates include security fixes from NixOS and new TLTnix features. If an
-update ever causes trouble, restart and pick the previous version in the boot
-menu.
+TLTnix checks for updates once a day and shortly after you log in. When there
+is one, an *Updates available* notification stays on screen until you act on
+it; click **Update**, then **Update now**, and enter your password (or use
+your fingerprint). Updates include security fixes from NixOS and new TLTnix
+features, and only ask for a restart when one is really needed. If an update
+fails, everything is put back as it was. **TLTnix Update** in the app menu
+shows your version and what's new; see `CHANGELOG.md` for every release.
+
+If an update ever causes trouble, restart and pick **Roll back 1** in the
+startup menu to go back to the version before it.
+
+## Fingerprint unlock
+
+On laptops with a supported fingerprint reader, the installer turns this on.
+Record a finger in **System Settings → Users → Configure Fingerprint
+Authentication**. On the lock screen, swipe your finger or type your password.
+At the login screen and password prompts, type your password, or press Enter
+with it empty and then swipe.
+
+## Remote help
+
+Someone you trust can help you from anywhere: run `tltnix-remote-help on` in a
+terminal and log in to Tailscale with the same account as your helper. It is a
+private, encrypted connection with nothing opened to the internet and no
+password to guess. `tltnix-remote-help off` turns it off again.
 
 ## Changing your system
 

@@ -3,6 +3,9 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.15
+- README: fingerprint unlock, remote help, Roll back menu and versions.
+
 ## 1.0.14
 - Fingerprint unlock (`fingerprint = true;`; new installs turn it on when
   they find a supported reader). Lock screen: password or finger. Login
