@@ -40,8 +40,8 @@ Presentation {
     readonly property string desktop: choice("packagechooser_desktop", "hyprland")
     readonly property string mode: choice("packagechooser_theme", "dark")
     readonly property string scheme: choice("packagechooser_colorscheme", "catppuccin-macchiato-mauve")
-    readonly property string terminal: choice("packagechooser_terminal", "kitty")
-    readonly property string editor: choice("packagechooser_editor", "kate")
+    readonly property string terminal: choice("packagechooser_terminal", "default")
+    readonly property string editor: choice("packagechooser_editor", "default")
     readonly property string browser: choice("packagechooser_browser", "firefox")
     readonly property string fileManager: choice("packagechooser_filemanager", "default")
     readonly property string ai: choice("packagechooser_ai", "none")
@@ -64,6 +64,16 @@ Presentation {
     function desktopName() { return desktopNames[desktop] || desktop }
     function schemeName() { return Schemes.names[scheme] || scheme }
     function modeName() { return mode === "light" ? "Light" : "Dark" }
+    function terminalName() {
+        if (terminal !== "default")
+            return app(terminal)
+        return ({ plasma: "Konsole", cosmic: "COSMIC Terminal", xfce: "Xfce Terminal", cinnamon: "GNOME Terminal" })[desktop] || "kitty"
+    }
+    function editorName() {
+        if (editor !== "default")
+            return app(editor)
+        return ({ plasma: "Kate", cosmic: "COSMIC Edit", xfce: "Mousepad", cinnamon: "Xed" })[desktop] || "Kate"
+    }
     function fileManagerName() {
         if (fileManager !== "default")
             return app(fileManager)
@@ -190,8 +200,8 @@ Presentation {
     // 4. The apps that were picked
     TSlide {
         heading: "Your apps are ready"
-        body: "Terminal: <b>" + presentation.app(presentation.terminal) + "</b> &nbsp;·&nbsp; " +
-              "Editor: <b>" + presentation.app(presentation.editor) + "</b><br/>" +
+        body: "Terminal: <b>" + presentation.terminalName() + "</b> &nbsp;·&nbsp; " +
+              "Editor: <b>" + presentation.editorName() + "</b><br/>" +
               "Browser: <b>" + presentation.app(presentation.browser) + "</b> &nbsp;·&nbsp; " +
               "Files: <b>" + presentation.fileManagerName() + "</b><br/><br/>" +
               "They are set as your defaults and follow your color scheme." +

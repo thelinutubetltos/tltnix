@@ -4,6 +4,13 @@ in {
   xdg = {
     enable = true;
     mime.enable = true;
+    # Desktop, Documents, Downloads, Music, Pictures, Public, Templates and
+    # Videos in the home folder on every desktop (the tiling ones don't
+    # create them themselves; apps expect them).
+    userDirs = {
+      enable = true;
+      createDirectories = true;
+    };
     mimeApps = {
       enable = true;
       # If the host defines mimeDefaultApps in hosts/${host}/variables.nix,

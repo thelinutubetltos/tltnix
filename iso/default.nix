@@ -32,7 +32,9 @@ in {
   environment.etc."tltnix-libfprint.hwdb".source = "${pkgs.libfprint}/lib/udev/hwdb.d/60-autosuspend-libfprint-2.hwdb";
 
   # The live desktop wears the TLTnix theme too.
-  imports = [../modules/core/plasma-theme.nix ../modules/core/branding.nix];
+  # The live desktop wears the TLTnix theme too; the installer downloads from
+  # the same package sources as installed systems (incl. the TLTnix repo).
+  imports = [../modules/core/plasma-theme.nix ../modules/core/branding.nix ../modules/core/cachix.nix];
   # No NixOS manual icon on the live desktop.
   systemd.tmpfiles.settings."10-installer-desktop"."/home/nixos/Desktop/nixos-manual.desktop" = lib.mkForce {};
 

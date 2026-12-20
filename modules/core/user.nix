@@ -7,7 +7,9 @@
   profile,
   ...
 }: let
-  tltnix = import ../../hosts/${host}/variables.nix;
+  hostVars = import ../../hosts/${host}/variables.nix;
+  # The host's settings, with "default" terminal/editor resolved (apps.nix).
+  tltnix = let apps = import ../apps.nix hostVars; in hostVars // {inherit (apps) terminal editor;};
   inherit (tltnix) gitUsername;
 in {
   programs.zsh.enable = true;

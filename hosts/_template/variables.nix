@@ -9,8 +9,8 @@
   desktop = "@DESKTOP@"; # hyprland, niri, sway, plasma, cosmic, xfce, cinnamon
   theme = "@THEME@"; # dark or light
   colorScheme = "@COLORSCHEME@"; # see themes/schemes.nix for all of them
-  terminal = "@TERMINAL@"; # kitty, ghostty, alacritty, wezterm, konsole
-  editor = "@EDITOR@"; # kate, vscode, neovim
+  terminal = "@TERMINAL@"; # default (the desktop's own), kitty, ghostty, alacritty, wezterm, konsole
+  editor = "@EDITOR@"; # default (the desktop's own), kate, vscode, neovim
 
   # Region
   timeZone = "@TIMEZONE@";

@@ -74,6 +74,10 @@
         json.dump(d, open(p, "w"), indent=4)
         PY
         done
+        # The applet only reads its settings when it starts: reload it so the
+        # logo shows now, not only after the next login.
+        ${pkgs.glib}/bin/gdbus call --session --dest org.Cinnamon --object-path /org/Cinnamon \
+          --method org.Cinnamon.ReloadXlet 'menu@cinnamon.org' 'APPLET' >/dev/null 2>&1 || true
       ''
     }
     mkdir -p "$(dirname "$marker")" && touch "$marker"

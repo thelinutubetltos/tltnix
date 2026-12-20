@@ -404,8 +404,8 @@ CHOICES = {
     # globalstorage key            -> (allowed values, default)
     "packagechooser_desktop": (["hyprland", "niri", "sway", "plasma", "cosmic", "xfce", "cinnamon"], "hyprland"),
     "packagechooser_theme": (["dark", "light"], "dark"),
-    "packagechooser_terminal": (["kitty", "ghostty", "alacritty", "wezterm", "konsole"], "kitty"),
-    "packagechooser_editor": (["kate", "vscode", "neovim"], "kate"),
+    "packagechooser_terminal": (["default", "kitty", "ghostty", "alacritty", "wezterm", "konsole"], "default"),
+    "packagechooser_editor": (["default", "kate", "vscode", "neovim"], "default"),
     "packagechooser_browser": (["firefox", "vivaldi", "brave", "google-chrome", "chromium", "zen"], "firefox"),
     "packagechooser_colorscheme": (COLOR_SCHEMES, "catppuccin-macchiato-mauve"),
     "packagechooser_filemanager": (["default", "thunar", "dolphin", "nautilus", "nemo"], "default"),

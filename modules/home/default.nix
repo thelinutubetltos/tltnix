@@ -19,8 +19,7 @@
     else waybarChoice;
   desktop = vars.desktop or "hyprland";
   # The chosen default terminal/editor is always installed (default-apps.nix).
-  terminal = vars.terminal or "kitty";
-  editor = vars.editor or "neovim";
+  inherit (import ../apps.nix vars) terminal editor;
 in {
   imports =
     [

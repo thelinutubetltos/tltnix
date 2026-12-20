@@ -21,8 +21,11 @@ in {
     hyprlock.enable = false;
     ghostty.enable = false;
     yazi.enable = false;
+    # Qt apps (TLTnix Update/Theme, KDE apps) follow the color scheme through
+    # qtct on every desktop that has no Qt theming of its own. Plasma themes
+    # Qt itself; COSMIC isn't covered here.
     qt = {
-      enable = desktop == "hyprland";
+      enable = builtins.elem desktop ["hyprland" "niri" "sway" "xfce" "cinnamon"];
       platform = "qtct";
     };
   };

@@ -16,7 +16,9 @@
       "--icons=always"
       # "--time-style=long-iso" # ISO 8601 extended format for time
       "--classify" # append indicator (/, *, =, @, |)
-      "--hyperlink" # make paths clickable in some terminals
+      # make paths clickable in some terminals. With a value: newer eza takes
+      # an optional one and would swallow the next argument (`ls ~/dir` failed).
+      "--hyperlink=auto"
     ];
   };
   # Aliases to make `ls`, `ll`, `la` use eza

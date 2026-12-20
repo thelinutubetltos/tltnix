@@ -4,20 +4,10 @@
   vars,
   config,
 }: let
-  terminal = vars.terminal or "kitty";
   browser = vars.browser or "firefox";
   noctalia = args: ["noctalia" "msg"] ++ args;
 in {
-  terminal =
-    {
-      kitty = "kitty";
-      ghostty = "ghostty";
-      alacritty = "alacritty";
-      wezterm = "wezterm";
-      konsole = "konsole";
-    }.${
-      terminal
-    } or terminal;
+  terminal = (import ../../apps.nix vars).terminalInfo.command;
   browser =
     {
       google-chrome = "google-chrome-stable";

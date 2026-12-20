@@ -1,10 +1,12 @@
 # Default terminal and text editor, picked at install time in the host's
-# variables.nix:
-#   terminal = kitty | ghostty | alacritty | wezterm | konsole
-#   editor   = kate | vscode | neovim
+# variables.nix (resolved in ../apps.nix):
+#   terminal = default | kitty | ghostty | alacritty | wezterm | konsole
+#   editor   = default | kate | vscode | neovim
 #   fileManager (see ../file-manager.nix)
-# The chosen apps are installed (see modules/home/default.nix for the
-# terminal/vscode modules) and set as the defaults below.
+# "default" is the desktop's own app (Konsole/Kate on Plasma, COSMIC
+# Terminal/Edit, Xfce Terminal/Mousepad, GNOME Terminal/Xed on Cinnamon;
+# kitty/Kate on the tiling desktops). The chosen apps are installed and set
+# as the defaults below.
 {
   pkgs,
   lib,
@@ -12,56 +14,41 @@
   ...
 }: let
   vars = import ../../hosts/${host}/variables.nix;
-  terminal = vars.terminal or "kitty";
-  editor = vars.editor or "neovim";
+  apps = import ../apps.nix vars;
+  inherit (apps) terminal editor;
   desktop = vars.desktop or "hyprland";
   fileManager = import ../file-manager.nix vars;
-
-  terminalDesktopId =
-    {
-      kitty = "kitty.desktop";
-      ghostty = "com.mitchellh.ghostty.desktop";
-      alacritty = "Alacritty.desktop";
-      wezterm = "org.wezfurlong.wezterm.desktop";
-      konsole = "org.kde.konsole.desktop";
-    }.${
-      terminal
-    };
-
-  editorInfo =
-    {
-      kate = {
-        desktopId = "org.kde.kate.desktop";
-        visual = "kate --block";
-      };
-      vscode = {
-        desktopId = "code.desktop";
-        visual = "code --wait";
-      };
-      neovim = {
-        desktopId = "nvim.desktop";
-        visual = "nvim";
-      };
-    }.${
-      editor
-    };
-
+  terminalDesktopId = apps.terminalInfo.desktopId;
+  editorInfo = apps.editorInfo;
+  # Packages for terminals/editors that don't come with every desktop (the
+  # tiling ones bring kitty through terminals/kitty.nix; ghostty, alacritty,
+  # wezterm and VS Code have their own modules).
+  extraPackages = {
+    konsole = pkgs.kdePackages.konsole;
+    cosmic-term = pkgs.cosmic-term;
+    xfce4-terminal = pkgs.xfce4-terminal;
+    gnome-terminal = pkgs.gnome-terminal;
+    kate = pkgs.kdePackages.kate;
+    cosmic-edit = pkgs.cosmic-edit;
+    mousepad = pkgs.mousepad;
+    xed = pkgs.xed-editor;
+  };
   textTypes = ["text/plain" "text/markdown" "text/x-log" "application/x-shellscript" "application/json" "application/xml" "text/x-nix"];
 in {
   assertions = [
     {
-      assertion = builtins.elem terminal ["kitty" "ghostty" "alacritty" "wezterm" "konsole"];
-      message = "variables.nix: terminal must be kitty, ghostty, alacritty, wezterm or konsole (it is \"${terminal}\").";
+      assertion = builtins.elem terminal apps.terminalNames;
+      message = "variables.nix: terminal must be default or one of ${lib.concatStringsSep ", " apps.terminalNames} (it is \"${terminal}\").";
     }
     {
-      assertion = builtins.elem editor ["kate" "vscode" "neovim"];
-      message = "variables.nix: editor must be kate, vscode or neovim (it is \"${editor}\").";
+      assertion = builtins.elem editor apps.editorNames;
+      message = "variables.nix: editor must be default or one of ${lib.concatStringsSep ", " apps.editorNames} (it is \"${editor}\").";
     }
   ];
 
   home.packages =
-    lib.optional (terminal == "konsole") pkgs.kdePackages.konsole
-    ++ lib.optional (editor == "kate") pkgs.kdePackages.kate;
+    lib.optional (extraPackages ? ${terminal}) extraPackages.${terminal}
+    ++ lib.optional (extraPackages ? ${editor}) extraPackages.${editor};
 
   # GUI editor for git commit messages, crontab -e, etc. (EDITOR stays nvim
   # for plain terminal use.)

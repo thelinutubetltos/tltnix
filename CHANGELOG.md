@@ -3,6 +3,24 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.18
+- The full desktops (KDE Plasma, COSMIC, Xfce, Cinnamon) now use their own
+  terminal, text editor and file manager, made to work together: Konsole/
+  Kate/Dolphin, COSMIC Terminal/Edit/Files, Xfce Terminal/Mousepad/Thunar,
+  GNOME Terminal/Xed/Nemo. The installer's new "Apps" page only offers a
+  choice on Hyprland, Niri and Sway, which come with none. (`terminal` and
+  `editor` = "default" in variables.nix; existing installs keep their picks.)
+- Qt apps (TLTnix Update, TLTnix Theme, KDE apps) now follow the color
+  scheme on Niri, Sway, Xfce and Cinnamon too, instead of plain light gray.
+- Cinnamon shows the TLT logo on the menu button right after the first
+  login (it only appeared after logging in a second time).
+- Fixed `ls <folder>` failing with "invalid value ... for --hyperlink".
+- Hyprland, Niri and Sway now get the usual Desktop, Documents, Downloads,
+  Music, Videos (etc.) folders in the home folder, like the other desktops.
+- The TLTnix package repo: everything TLTnix adds that NixOS doesn't
+  provide (themes, wallpapers, its own apps) now comes pre-built and signed,
+  so installs and updates download it instead of building it.
+
 ## 1.0.17
 - Installer: usernames that are also shell command names (test, echo, cat,
   time, ...) are refused on the Users page. They made the install fail at
