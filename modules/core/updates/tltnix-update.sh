@@ -59,7 +59,7 @@ apply)
   # The root helper also undoes a switch that failed halfway.
   if pkexec env PATH="$PATH" "${TLTNIX_ROOT_HELPER:?}" "$FLAKE#$HOST"; then
     restart=no
-    for part in kernel kernel-modules; do
+    for part in kernel kernel-modules etc/modprobe.d/nixos.conf; do
       [ "$(readlink -f /run/booted-system/$part)" = "$(readlink -f /run/current-system/$part)" ] || restart=yes
     done
     if [ "$restart" = yes ]; then echo "== Done. Restart the computer to finish the update."

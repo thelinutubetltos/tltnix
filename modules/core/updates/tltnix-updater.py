@@ -14,9 +14,10 @@ from PySide6.QtWidgets import (
 
 def restart_needed():
     """True when the running system can't take the update without a restart:
-    the kernel or its drivers differ from what was booted. (The initrd is
+    the kernel, its drivers or driver options differ from what was booted. (The initrd is
     left out: it changes often and is only used while starting up.)"""
-    for part in ("kernel", "kernel-modules"):
+    # etc/modprobe.d/nixos.conf: driver options, only read when a driver loads.
+    for part in ("kernel", "kernel-modules", "etc/modprobe.d/nixos.conf"):
         booted = os.path.realpath("/run/booted-system/" + part)
         current = os.path.realpath("/run/current-system/" + part)
         if booted != current:

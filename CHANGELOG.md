@@ -3,6 +3,14 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.13
+- Webcam fix: the OBS virtual camera no longer shows up as a black "Dummy
+  video device" (it was the first camera, so Messenger, browsers and camera
+  apps could pick it instead of the real webcam). It now appears as "OBS
+  Virtual Camera", and only while OBS is using it. Restart to apply.
+- TLTnix Update also asks for a restart when an update changes driver
+  settings.
+
 ## 1.0.12
 - Remote help (optional, off by default): run `tltnix-remote-help on` in a
   terminal to let someone you trust connect to this PC from anywhere to

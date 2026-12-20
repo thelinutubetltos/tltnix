@@ -26,6 +26,13 @@ in {
     kernelPackages = pkgs.linuxPackages_latest;
     kernelModules = ["v4l2loopback"];
     extraModulePackages = [v4l2loopback];
+    # OBS's virtual camera. exclusive_caps=1 hides it from apps (Messenger,
+    # browsers, camera apps) until OBS is actually sending video to it; before
+    # this it was /dev/video0, so apps could pick a black "Dummy video device"
+    # instead of the real webcam.
+    extraModprobeConfig = ''
+      options v4l2loopback exclusive_caps=1 video_nr=10 card_label="OBS Virtual Camera"
+    '';
     kernel.sysctl = {"vm.max_map_count" = 2147483642;};
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
