@@ -3,10 +3,13 @@
 #
 # - Lock screen (Plasma): password box and finger reader work at the same
 #   time (Plasma's own kde-fingerprint setup).
-# - Login screen, password prompts (updates, TLTnix Theme), sudo: type the
-#   password as usual, OR press Enter with the password empty and then swipe.
-#   NixOS normally asks for the finger first, which makes a typed password
-#   wait until the reader gives up; here the password is checked first.
+# - Login screen and sudo: type the password as usual, OR press Enter with
+#   the password empty and then swipe. (NixOS normally asks for the finger
+#   first, which makes a typed password wait until the reader gives up; here
+#   the password is checked first.)
+# - Password windows (updates, TLTnix Theme): Plasma's window won't send an
+#   empty password, so there the finger comes first: swipe right away, or
+#   the password box takes over after 10 seconds or 3 failed swipes.
 # - Record a finger: System Settings > Users > Configure Fingerprint
 #   Authentication (Plasma), or `fprintd-enroll` in a terminal.
 {
@@ -24,10 +27,12 @@
 in
   lib.mkIf enabled {
     services.fprintd.enable = true;
-    security.pam.services = lib.mkMerge ((map passwordFirst ["login" "polkit-1" "sudo"])
+    security.pam.services = lib.mkMerge ((map passwordFirst ["login" "sudo"])
       ++ [
         # The login screen runs the "login" rules (password, then finger);
         # its own extra finger step would come before the password.
         {sddm.fprintAuth = false;}
+        # Finger first (default order), but give up quickly.
+        {"polkit-1".rules.auth.fprintd.args = ["timeout=10" "max-tries=3"];}
       ]);
   }

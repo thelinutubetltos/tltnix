@@ -3,6 +3,12 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.16
+- Password windows (updates, TLTnix Theme) now ask for the fingerprint
+  first: just swipe. Typing the password works after 10 seconds or 3 failed
+  swipes. (Plasma's password window can't send an empty password, so the
+  "Enter, then swipe" way didn't work there.)
+
 ## 1.0.15
 - README: fingerprint unlock, remote help, Roll back menu and versions.
 
