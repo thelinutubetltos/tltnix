@@ -14,6 +14,8 @@ in {
     intelBusID = "${intelID}";
     nvidiaBusID = "${nvidiaID}";
   };
-  drivers.intel.enable = false;
+  # The Intel chip drives the screen and plays video: it needs its own
+  # video-decoding driver (hardware video playback, battery).
+  drivers.intel.enable = true;
   vm.guest-services.enable = false;
 }

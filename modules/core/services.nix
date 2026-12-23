@@ -14,6 +14,8 @@ in {
     fstrim.enable = true; # SSD Optimizer
     gvfs.enable = true; # For Mounting USB & More
     power-profiles-daemon.enable = true;
+    fwupd.enable = profile != "vm"; # firmware updates (BIOS, docks, drives): fwupdmgr
+    hardware.bolt.enable = profile != "vm"; # Thunderbolt devices and docks
     openssh = {
       enable = sshEnable;
       settings = {

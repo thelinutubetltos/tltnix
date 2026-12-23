@@ -38,6 +38,7 @@ in {
       ./cli/ghee.nix
       ./cli/git.nix
       ./gtk.nix
+      ./mpv.nix
       ./cli/htop.nix
       ./terminals/kitty.nix
       ./cli/lazygit.nix

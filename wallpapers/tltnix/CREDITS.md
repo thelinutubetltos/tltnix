@@ -7,6 +7,12 @@ Every image in this folder may be redistributed with TLTnix.
 | tltnix-aurora.jpg | Aurora | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
 | tltnix-ridges.jpg | Ridges | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
 | tltnix-silk.jpg | Silk | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-nebula.jpg | Nebula | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-horizon.jpg | Horizon | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-planet.jpg | Planet | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-hexfield.jpg | Hexfield | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-moonsea.jpg | Moonlit Sea | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
+| tltnix-dunes.jpg | Dunes | TLTnix | MIT (part of TLTnix) | Generated for TLTnix |
 | webb-cosmic-cliffs.jpg | Cosmic Cliffs, Carina Nebula (Webb) | NASA, ESA, CSA, STScI | Public domain | https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg |
 | hubble-pillars-of-creation.jpg | Pillars of Creation (Hubble) | NASA, ESA, Hubble Heritage Team | Public domain | https://images.nasa.gov/details/GSFC_20171208_Archive_e000842 |
 | hubble-hunting-dog-galaxy.jpg | Hunting Dog Galaxy (Hubble) | NASA, ESA | Public domain | https://images.nasa.gov/details/GSFC_20171208_Archive_e000017 |

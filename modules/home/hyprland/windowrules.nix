@@ -175,8 +175,8 @@ _: {
       }
 
       windowrule {
-        name = nwg-displays
-        match:class = (nwg-displays)
+        name = displays
+        match:class = (nwg-displays|tltnix-displays)
         tag = +settings
       }
 

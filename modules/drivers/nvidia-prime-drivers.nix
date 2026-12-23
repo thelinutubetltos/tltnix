@@ -20,6 +20,8 @@ in {
   };
 
   config = mkIf cfg.enable {
+    # NVIDIA GPU Starter / Stopper in the app menu (see ./nvidia-run).
+    environment.systemPackages = [(import ./nvidia-run {inherit pkgs;})];
     hardware.nvidia = {
       prime = {
         offload = {

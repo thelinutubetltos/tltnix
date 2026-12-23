@@ -31,7 +31,7 @@
   barChoice = "noctalia";
   clock24h = false;
   browser = "@BROWSER@"; # firefox, vivaldi, brave, google-chrome, chromium, zen
-  fileManager = "@FILEMANAGER@"; # default (the desktop's own), thunar, dolphin, nautilus, nemo
+  fileManager = "@FILEMANAGER@"; # default (the desktop's own), thunar, dolphin, nautilus, nemo, luciole
   printEnable = true;
   # Daily check for TLTnix updates (security fixes, new features).
   autoUpdates = true;
@@ -40,6 +40,7 @@
   # Unlock with a fingerprint (the installer turns this on when it finds a
   # supported reader). Record a finger in System Settings > Users.
   fingerprint = @FINGERPRINT@;
+  desktopBadge = true; # TLTnix badge on the desktop over any wallpaper (Noctalia desktops)
   thunarEnable = false; # also add Thunar next to your file manager
   enableNFS = false;
 

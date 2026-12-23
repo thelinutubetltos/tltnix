@@ -98,6 +98,7 @@ in
     swappy
     ydotool
     hyprpolkitagent
+    (import ./displays {inherit pkgs;}) # Displays app: resolution, size, rotation (saves ~/.config/hypr/monitors.lua)
     hyprshot
     hyprshutdown
     hyprpicker

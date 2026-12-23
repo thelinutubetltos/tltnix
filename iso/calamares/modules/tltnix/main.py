@@ -408,7 +408,7 @@ CHOICES = {
     "packagechooser_editor": (["default", "kate", "vscode", "neovim"], "default"),
     "packagechooser_browser": (["firefox", "vivaldi", "brave", "google-chrome", "chromium", "zen"], "firefox"),
     "packagechooser_colorscheme": (COLOR_SCHEMES, "catppuccin-macchiato-mauve"),
-    "packagechooser_filemanager": (["default", "thunar", "dolphin", "nautilus", "nemo"], "default"),
+    "packagechooser_filemanager": (["default", "thunar", "dolphin", "nautilus", "nemo", "luciole"], "default"),
     "packagechooser_gpu": (["auto", "amd", "nvidia", "nvidia-laptop", "amd-nvidia-hybrid", "intel", "vm"], "auto"),
     "packagechooser_ai": (["none", "localai", "localai-images"], "none"),
 }

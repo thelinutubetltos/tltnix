@@ -31,6 +31,7 @@ in {
     [pkgs.ffmpegthumbnailer] # video / image previews
     ++ lib.optional (fm.name == "dolphin" && desktop != "plasma") pkgs.kdePackages.dolphin
     ++ lib.optional (fm.name == "nautilus") pkgs.nautilus
+    ++ lib.optional (fm.name == "luciole") pkgs.luciole
     ++ lib.optional (fm.name == "nemo" && desktop != "cinnamon") pkgs.nemo-with-extensions
     ++ lib.optional (fm.name == "cosmic-files" && desktop != "cosmic") pkgs.cosmic-files;
 }

@@ -24,6 +24,13 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
+    # Luciole, the Noctalia developers' file manager (not in nixpkgs yet).
+    # Pinned to a release; built with our nixpkgs through its overlay.
+    luciole = {
+      url = "github:noctalia-dev/luciole/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Checking nixvim to see if it's better
     nixvim = {
       url = "github:nix-community/nixvim";

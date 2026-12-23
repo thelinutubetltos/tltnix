@@ -34,7 +34,7 @@ Item {
     })
     readonly property var terminals: [["kitty", "Kitty"], ["ghostty", "Ghostty"], ["alacritty", "Alacritty"], ["wezterm", "WezTerm"], ["konsole", "Konsole"]]
     readonly property var editors: [["kate", "Kate"], ["vscode", "VS Code"], ["neovim", "Neovim"]]
-    readonly property var fileManagers: [["default", "Thunar"], ["dolphin", "Dolphin"], ["nautilus", "Nautilus"], ["nemo", "Nemo"]]
+    readonly property var fileManagers: [["default", "Thunar"], ["dolphin", "Dolphin"], ["nautilus", "Nautilus"], ["nemo", "Nemo"], ["luciole", "Luciole"]]
 
     function first(v, fallback) {
         if (v === undefined || v === null) return fallback

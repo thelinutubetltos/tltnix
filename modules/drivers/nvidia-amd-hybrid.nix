@@ -24,6 +24,8 @@ in {
   };
 
   config = mkIf cfg.enable {
+    # NVIDIA GPU Starter / Stopper in the app menu (see ./nvidia-run).
+    environment.systemPackages = [(import ./nvidia-run {inherit pkgs;})];
     # Enforce kernel 6.12 when this hybrid config is selected
     # Not sure this is still neeeded but leaving just in case
     # boot.kernelPackages = lib.mkForce pkgs.linuxPackages_6_12;

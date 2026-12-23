@@ -45,6 +45,7 @@
     exec ${noctaliaPkg}/bin/noctalia
   '';
 in {
+  imports = [./noctalia-badge]; # TLTnix badge on the desktop, over any wallpaper
   home.packages = [noctaliaPkg];
 
   # tltnix: Noctalia's network widget already lists networks and toggles Wi-Fi,
@@ -53,6 +54,15 @@ in {
     [Desktop Entry]
     Type=Application
     Name=NetworkManager Applet
+    Hidden=true
+  '';
+  # Same for Bluetooth: Noctalia's bluetooth widget covers it, so blueman's
+  # tray applet would be a second Bluetooth icon. (Blueman Manager itself
+  # stays installed for the rare advanced setting.)
+  xdg.configFile."autostart/blueman.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Blueman Applet
     Hidden=true
   '';
   systemd.user.services.noctalia = {

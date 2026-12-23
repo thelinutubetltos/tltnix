@@ -3,6 +3,30 @@
 Installed PCs get these through **TLTnix Update** (start menu); a
 notification appears when one is ready.
 
+## 1.0.21
+- New file manager choice on Hyprland, Niri and Sway: **Luciole**, made by
+  the Noctalia developers (installer Apps page, or `fileManager =
+  "luciole";` in variables.nix).
+- **Displays** (start menu) on Hyprland: a simple screen settings app for
+  resolution, refresh rate, size (scaling), rotation and where each screen
+  sits. Changes are undone after 15 seconds unless you keep them.
+  nwg-displays is no longer installed on Hyprland.
+- **NVIDIA GPU Starter / Stopper** (start menu) on laptops with two
+  graphics chips: type an app's name to run it on the NVIDIA card, and
+  stop those apps again.
+- The TLTnix badge now shows on the desktop over any wallpaper (bottom
+  right, sized for each screen) on Hyprland, Niri and Sway, without
+  changing the picture. `desktopBadge = false;` in variables.nix hides it.
+- Six new TLTnix wallpapers: Nebula, Horizon, Planet, Hexfield, Moonlit
+  Sea and Dunes.
+- NVIDIA laptops: the Intel video driver is now installed too, so videos
+  play with hardware decoding on the Intel chip (better battery). mpv uses
+  hardware decoding.
+- Firmware updates (fwupd) and Thunderbolt device approval (bolt) are on
+  for real PCs.
+- Noctalia desktops: only one Bluetooth icon (blueman's tray icon is
+  hidden; Noctalia has its own Bluetooth button).
+
 ## 1.0.20
 - COSMIC: Qt apps (TLTnix Update, TLTnix Theme, KDE apps) now follow the
   color scheme too, instead of plain light gray.

@@ -78,6 +78,9 @@ in {
       synfetch
     ]
     ++ noctaliaPkgs
+    # Screen settings for niri and Sway; Hyprland has the simpler TLTnix
+    # Displays app instead (modules/home/hyprland/displays).
+    ++ lib.optional (!isHyprland) nwg-displays
     ++ [
       alejandra # nix formatter
       brightnessctl # For Screen Brightness Control
@@ -111,7 +114,6 @@ in {
       mpv # Incredible Video Player
       ncdu # Disk Usage Analyzer With Ncurses Interface
       nixfmt # Nix Formatter
-      nwg-displays # configure monitor configs via GUI
       onefetch # provides zsaneyos build info on current system
       pandoc # format MD to HTML for cheatsheet parser
       pavucontrol # For Editing Audio Levels & Devices
